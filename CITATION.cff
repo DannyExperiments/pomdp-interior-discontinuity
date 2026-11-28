@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the version DOI."
+type: software
+title: "An interior discontinuity in the asymptotic value of a POMDP"
+authors:
+  - name: "DannyExperiments"
+repository-code: "https://github.com/DannyExperiments/pomdp-interior-discontinuity"
+version: "1.0.0"
+date-released: 2026-11-28
+doi: "10.5281/zenodo.24628562"
+keywords:
+  - "partially observed Markov decision process"
+  - "stage duration"
+  - "asymptotic value"
+  - "discounted reward"
+  - "partial observation"
+  - "posterior odds"
+  - "finite-memory policy"

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Success runs and stage duration</title><style>
+*{box-sizing:border-box}body{max-width:58rem;margin:auto;padding:clamp(1rem,4vw,3rem);font:17px/1.5 system-ui,sans-serif;background:#faf9f2;color:#203841}h1{font:clamp(2rem,5vw,3rem)/1.1 Georgia,serif;margin:.35em 0}p{max-width:54rem}svg{background:#eff2ea;border-radius:12px;width:100%;height:auto;display:block}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.2rem;margin:1.2rem 0}label,input{display:block;width:100%}input{accent-color:#176b62}label span{font-weight:bold}#answer{color:#12695e;font:1.45rem Georgia,serif}svg text{font:15px system-ui,sans-serif}button{padding:.55rem .9rem;background:#fff;color:#124d47;border:1px solid #869f96;border-radius:6px;font:inherit;cursor:pointer}output{font-variant-numeric:tabular-nums}
+</style></head><body><main>
+<h1>What does a run of successes tell us?</h1>
+<p>A good trial passes one cycle with probability <i>h</i>. A bad trial passes with probability ½. A failure starts a fresh trial with equal chances of either type. Commit after <i>N</i> consecutive successes.</p>
+<svg id="plot" viewBox="0 0 700 370" role="img" aria-label="Oblique graph of eventual good-commitment probability against stage duration and number of required successes"></svg>
+<div class="controls"><label>Stage duration <span>h = <output id="hv"></output></span><input id="h" type="range" min="10" max="100" value="75"></label><label>Successes before commitment <span>N = <output id="nv"></output></span><input id="n" type="range" min="1" max="12" value="4"></label><label>View angle <span><output id="av"></output>°</span><input id="angle" type="range" min="20" max="65" value="40"></label></div>
+<button id="example" type="button">Worked example · h = ¾, N = 4</button>
+<p id="answer" aria-live="polite"></p><p id="message"></p>
+<p>The colored surface gives the probability of reaching the positive absorbing state under this particular policy. Its height is (2<i>h</i>)<sup><i>N</i></sup> / (1 + (2<i>h</i>)<sup><i>N</i></sup>). The red line marks <i>h</i> = ½; the teal curve shows the selected run length. The full proof covers all durations in (0,1] and every policy.</p>
+</main><script>
+const byId=id=>document.getElementById(id);
+const ns='http://www.w3.org/2000/svg',plot=byId('plot');
+function draw(){
+ const h=Number(byId('h').value)/100,n=Number(byId('n').value),angle=Number(byId('angle').value),t=angle*Math.PI/180;
+ const p=(v,k)=>{const ratio=(2*v)**k;return ratio/(1+ratio)};
+ byId('hv').value=h.toFixed(2);byId('nv').value=n;byId('av').value=angle;
+ plot.replaceChildren();
+ function add(tag,attrs,label){
+  const el=document.createElementNS(ns,tag);
+  for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));
+  if(label)el.textContent=label;
+  plot.appendChild(el);
+ }
+ const pos=(v,k,z)=>{let x=(v-.1)/.9,y=(k-1)/11;
+  return [58+415*x+145*Math.cos(t)*y,279+10*x-128*Math.sin(t)*y-135*z]};
+ const path=(pts,stroke,width)=>add('polyline',{points:pts.map(pt=>pt.join(',')).join(' '),fill:'none',stroke,'stroke-width':width});
+ const txt=(pt,label,sgn='start')=>add('text',{x:pt[0],y:pt[1],fill:'#35555b','text-anchor':sgn},label);
+ for(let k of [1,4,8,12])path([pos(.1,k,0),pos(1,k,0)],'#b6c6bb',1);
+ for(let v of [.1,.25,.5,.75,1])path([pos(v,1,0),pos(v,12,0)],'#b6c6bb',1);
+ for(let k=12;k>=1;k--){
+  if(k<12)for(let j=0;j<36;j++){
+   const x=.1+j*.025,y=x+.025,pts=[[x,k],[y,k],[y,k+1],[x,k+1]].map(([v,m])=>pos(v,m,p(v,m)));
+   add('polygon',{points:pts.map(pt=>pt.join(',')).join(' '),fill:(x+y)/2<.5?'#e7ddd3':'#c4dcd0'});
+  }
+  path(Array.from({length:73},(_,j)=>{let v=.1+j*.0125;return pos(v,k,p(v,k))}),'#92aca0',1);
+ }
+ path([pos(.5,1,.5),pos(.5,12,.5)],'#a24c35',3);
+ path(Array.from({length:73},(_,j)=>{let v=.1+j*.0125;return pos(v,n,p(v,n))}),'#176b62',3);
+ const pt=pos(h,n,p(h,n));add('circle',{cx:pt[0],cy:pt[1],r:6,fill:'#125f57',stroke:'white','stroke-width':2});
+ path([pos(.1,1,1),pos(.1,1,0),pos(1,1,0),pos(1,12,0)],'#274952',1.8);
+ for(let [z,label] of [[0,'0'],[.5,'½'],[1,'1']]){let [x,y]=pos(.1,1,z);txt([x-10,y+4],label,'end')}
+ for(let v of [.1,.5,1]){let [x,y]=pos(v,1,0);txt([x,y+22],String(v),'middle')}
+ let [x,y]=pos(1,12,0);txt([x+4,y],'N = 12');txt([265,342],'Stage duration h','middle');txt([25,34],'Probability of eventual good commitment');
+ byId('answer').textContent=(100*p(h,n)).toFixed(2)+'% probability of good commitment'+(h===.75&&n===4?' · exactly 81/97':'');
+ byId('message').textContent=h===.5?'At this duration success is equally likely for both types. Each run leaves their odds unchanged.':h<.5?'Longer runs favor the bad type. Immediate commitment achieves ½, and the posterior invariant proves it is optimal in the discount limit.':'Each additional success multiplies the good-to-bad odds by '+(2*h).toFixed(2)+'. Taking longer runs makes the probability approach one.';
+}
+for(const id of ['h','n','angle'])byId(id).addEventListener('input',draw);
+byId('example').addEventListener('click',()=>{byId('h').value=75;byId('n').value=4;draw()});
+draw();
+</script></body></html>

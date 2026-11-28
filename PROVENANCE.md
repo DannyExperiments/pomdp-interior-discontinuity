@@ -1,0 +1,5 @@
+# Provenance
+
+Ivan Novikov poses the interior-continuity question for stage-duration POMDPs in §5.2, Remark 7 of *Strategies in POMDPs with Stage Duration*. The present result gives a fixed finite model with an interior jump. The literature review compares it with the endpoint example in that paper and the more general kernel perturbations of Chatterjee, Saona and Ziliotto. Fijalkow, Gimbert, Horn and Oualhadj’s Proposition 1 and Figure 1 give an earlier two-parameter threshold using repeated trials. [Probabilistic-automata precedent](https://arxiv.org/pdf/1709.03122#page=4) The stage-duration construction and its all-policy bound are the contribution examined here. [Original question](https://arxiv.org/pdf/2603.16055v2#page=14) · [Literature comparison](audits/LITERATURE.md)
+
+The SHA-256 of the received proof packet is `4bd5f7387b494bebc5ffa2e0e9774b8d070a123052ac7a5bd1e0fe121e23c6d3`. This edition contains the proof, manuscript, exact replay and illustrated guide. [Full proof](PROOF.md) · [Citation](CITATION.cff) · [AI disclosure](AI_DISCLOSURE.md)

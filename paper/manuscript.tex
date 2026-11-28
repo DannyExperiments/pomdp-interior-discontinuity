@@ -1,0 +1,204 @@
+\documentclass[a4paper,11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb,geometry}
+\geometry{margin=1in}
+\raggedbottom
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\DeclareMathSizes{9}{9}{8}{8}
+\DeclareMathSizes{8}{8}{8}{8}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\wt}{\mathrm{Wait}}
+\newcommand{\ts}{\mathrm{Test}}
+\newcommand{\cm}{\mathrm{Commit}}
+\title[An interior discontinuity in a POMDP]{An interior discontinuity in the asymptotic value of a POMDP}
+\date{}
+\begin{document}
+\begin{abstract}
+We give a finite partially observable Markov decision process whose
+asymptotic discounted value jumps at stage duration $h=1/2$. Its value
+is $1/2$ for $0<h\le 1/2$ and $1$ for $1/2<h\le1$.
+Only the transition kernel changes with duration, by mixing a fixed
+kernel with the identity. For small durations a linear invariant of the
+posterior bounds the payoff under every strategy.
+For larger durations, consecutive observable successes select one of
+two latent types with arbitrarily high probability. This answers an
+interior-continuity question of Novikov.
+\end{abstract}
+\maketitle
+\section{The duration parameter}
+In a finite partially observable Markov decision process (POMDP),
+write $P^a$ for the base transition kernel under action $a$.
+Each state has a deterministic signal. At stage $i$ the controller
+observes the current signal, chooses $a_i$ using its past actions and
+signals, and the system earns $g(s_i,a_i)$ in its current state $s_i$.
+The next state is sampled from
+\[
+       P_h^a=(1-h)I+hP^a,\qquad 0<h\le 1.
+\]
+The initial law, signals and payoffs are fixed. Denote by
+$V_\lambda(h)$ the supremum, over behavioural policies, of
+\[
+    \Exp\sum_{i\ge1}\lambda h(1-\lambda h)^{i-1}g(s_i,a_i),
+    \qquad 0<\lambda<1,
+\]
+and put $V(h)=\lim_{\lambda\downarrow0}V_\lambda(h)$ whenever the
+limit exists. Novikov proves that $V$ is nondecreasing and
+left-continuous on $(0,1)$ and constructs a discontinuity at $h=1$.
+Remark~7 asks whether $V$ is continuous throughout $(0,1)$
+\cite[\S5.2]{novikov}.
+\begin{theorem}\label{thm}
+There is an eight-state POMDP with three actions, five deterministic
+signals and payoffs in $\{0,1\}$ for which
+\[
+ V(h)=
+ \begin{cases}
+ 1/2,&0<h\le1/2,\\
+ 1,&1/2<h\le1.
+ \end{cases}
+\]
+All transition supports are constant over $0<h<1$.
+\end{theorem}
+The question asks what control can gain by making stages slightly longer.
+In the example below a single wait changes an unobserved bit with
+probability $h$. A visible test then compares this hidden bias against
+a fair coin. To determine the value, one must bound all possible
+action sequences as well as exhibit a sequence of strategies that
+approaches the claimed payoff.
+\clearpage
+\section{The model and a bound for all policies}
+The states $W_0,W_1,W_B$ emit the common signal $W$, and $R_G,R_B$
+emit $R$. Each of $F,+,-$ emits its own signal. Initially the
+state is $W_0$ or $W_B$ with equal probability. Only $+$ earns a unit
+payoff. The table gives \emph{base} transitions. A pair denotes a
+uniform choice of its two entries.
+\[
+\begin{array}{c|ccc}
+ &\wt&\ts&\cm\\ \hline
+ W_0&W_1&F&+\\
+ W_1&W_0&R_G&+\\
+ W_B&W_B&(R_B,F)&-\\
+ R_G&W_0&W_0&W_0\\
+ R_B&W_B&W_B&W_B\\
+ F&(W_0,W_B)&(W_0,W_B)&(W_0,W_B)\\
+ +&+&+&+\\
+ -&-&-&-
+\end{array}
+\]
+For an interior duration, the support of each row is the union of
+its base support and its own state. Thus varying $h$ near $1/2$ leaves every
+possible one-step transition available.
+
+\begin{lemma}\label{lem:cone}
+If $0<h\le1/2$, every policy reaches $+$ with probability at most $1/2$.
+\end{lemma}
+\begin{proof}
+At a positive-probability history showing $W$, write $(x_0,x_1,b)$ for
+the conditional masses in its three states. At signal $R$ use $(r_G,r_B)$.
+We show inductively that
+\[
+     x_0\ge x_1,\qquad x_0+x_1\le b,\qquad r_G\le r_B
+\]
+at the respective signals. The starting distribution satisfies the
+$W$ inequalities. Conditional on the observed history, choosing a
+given action of positive probability leaves the conditional state law
+unchanged. To check the next inequalities one may use unnormalized joint
+masses on each signal branch, since normalization multiplies all entries
+there by a common positive number.
+
+Under $\wt$ at $W$, the total $x_0+x_1$ and $b$ are unchanged, and
+the difference $x_0-x_1$ is multiplied by $1-2h\ge0$. Under $\ts$,
+observing $W$ again scales all three entries by $1-h$. Observing $R$
+gives $(hx_1,hb/2)$, in the claimed order since
+$2x_1\le x_0+x_1\le b$. The only other signal is $F$.
+Under $\cm$, remaining at $W$ again scales the masses by $1-h$,
+while the masses entering $+$ and $-$ are $h(x_0+x_1)$ and $hb$.
+
+All actions at $R$ have the same effect. Remaining at $R$ rescales its
+masses, and returning to $W$ gives $(hr_G,0,hr_B)$, which satisfies
+both inequalities. From $F$, any return to $W$ gives equal masses
+to $W_0$ and $W_B$; a further $F$ signal specifies one state.
+This proves the induction on every nonabsorbed branch.
+The only first entries into the two absorbing states come from
+$\cm$ at $W$. At every such history the incoming mass for $+$ is
+at most that for $-$. Summing over histories and entry times gives
+$\Prob(\text{ever }+)\le\Prob(\text{ever }-)$. The two events are
+disjoint, proving the bound.
+\end{proof}
+
+If $T$ is the first stage in $+$, the path payoff is
+$(1-\lambda h)^{T-1}$ on $T<\infty$ and zero otherwise. It is always
+bounded by the indicator of eventual success. Lemma~\ref{lem:cone}
+therefore bounds even $V_\lambda(h)$ by $1/2$ in this range.
+Committing at every stage exits $W$ almost surely and goes to $+$
+exactly for the initial $W_0$ type. By bounded convergence its payoff
+tends to $1/2$. This proves the first line of Theorem~\ref{thm}.
+
+\clearpage
+\section{Repeated observable successes}
+Call $W_0$ at the start of a trial good and $W_B$ bad. Start a trial
+at initialization or upon returning from $F$ to $W$. Each such return
+selects a fresh equiprobable type, even conditional on all previously
+observed signals and actions. Within the trial, proceed as follows.
+
+Perform $\wt$ for exactly one stage, then repeat $\ts$ until the
+signal becomes $R$ or $F$. Under the good type, the single wait sends
+$W_0$ to $W_1$ with probability $h$. A test that shows $W$ again
+has frozen the state. The first test that changes the signal occurs
+almost surely and shows $R$ precisely from $W_1$ for the good type.
+For the bad type its base transition chooses $R_B$ or $F$ with equal
+probability. Thus a cycle succeeds (signal $R$) with probability $h$
+when good and $1/2$ when bad. On success, wait at $R$ until the signal
+is $W$. The respective good and bad states are then $W_0$ and $W_B$
+again. These conditional success probabilities recur after every
+success by the Markov property.
+
+Fix $N\ge1$. After $N$ successes without an intervening failure, wait
+for the last return from $R$ to $W$, then commit repeatedly until
+absorption. A failure ($F$) resets the count and starts a new trial
+upon returning to $W$. This uses only observable signals and a finite
+counter. All waits for a signal change are geometric with parameter $h$.
+Each trial takes at most $N$ cycles, each of finite duration almost surely.
+The probabilities that one trial results in a good or bad commitment are
+\[
+       a=\tfrac12 h^N,\qquad b=\tfrac12 (1/2)^N.
+\]
+After any failed trial the same alternatives hold with the same
+probabilities. Since $a+b>0$, eventual commitment is almost sure, and
+the probability of absorption at $+$ equals
+\[
+ p_N(h)=\sum_{j\ge0}(1-a-b)^j a
+       =\frac{a}{a+b}=\frac{(2h)^N}{1+(2h)^N}.
+\]
+For example $h=3/4$ and $N=4$ give good-to-bad odds $81:16$ at
+commitment and $p_4(3/4)=81/97$.
+
+For fixed $h,N$, bounded convergence makes $p_N(h)$ the limit of this
+policy's discounted reward. Hence $\liminf_{\lambda\downarrow0}
+V_\lambda(h)\ge p_N(h)$ for each $N$. If $h>1/2$ the right side
+tends to one as $N\to\infty$. Unit stage rewards bound the limsup
+by one. This proves the second line of Theorem~\ref{thm}, including
+$h=1$. The policy is fixed before the discount goes to zero, so the
+argument requires no uniform control of its waiting time as $N$ grows.
+
+\paragraph{Relation to prior work.}
+Discontinuity under variation of a general transition and signal kernel
+is known \cite[Prop.~3.11 and Ex.~4.4]{csz}. Probabilistic automata
+also furnish value-one constructions that amplify a likelihood
+difference over long words \cite{go}. In particular, the two-parameter
+automata in \cite[Prop.~1]{fgho} have a threshold at equality of their
+two branch probabilities. Here a single lazy-mixture
+parameter creates that difference through one hidden wait; deterministic
+signals allow resets, and Lemma~\ref{lem:cone} bounds every policy on
+the opposite side of the threshold.
+
+\smallskip
+\noindent\textit{Research disclosure.} ChatGPT Astra 6.2 (OpenAI Codex)
+and GPT-6.2 Sol assisted with proof review, preparation and literature
+checking under human direction. Internally reviewed, not peer reviewed.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

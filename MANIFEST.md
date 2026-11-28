@@ -1,0 +1,42 @@
+# Repository inventory
+
+The following tracked files are covered by the SHA-256 ledger.
+
+- `.gitattributes`
+- `.github/workflows/pdf.yml`
+- `.github/workflows/replay.yml`
+- `.github/workflows/verify.yml`
+- `.gitignore`
+- `ABOUT.md`
+- `AI_DISCLOSURE.md`
+- `CITATION.cff`
+- `CLAIMS_EVIDENCE_MATRIX.md`
+- `CLAIM_SCOPE_AND_LIMITATIONS.md`
+- `CONTRIBUTING.md`
+- `LICENSE_STATUS.md`
+- `MANIFEST.md`
+- `PROOF.md`
+- `PROVENANCE.md`
+- `README.md`
+- `REPRODUCIBILITY.md`
+- `SECURITY.md`
+- `STATUS.md`
+- `audits/LITERATURE.md`
+- `audits/MATHEMATICAL_AUDIT.md`
+- `formalization/README.md`
+- `paper/BUILD.md`
+- `paper/BUILD_RECEIPT.json`
+- `paper/SOURCE_TO_MANUSCRIPT_COMPARISON.md`
+- `paper/manuscript.pdf`
+- `paper/manuscript.tex`
+- `paper/references.bib`
+- `release/REVIEW_NOTES.md`
+- `scripts/check_presentation.py`
+- `scripts/verify_repository.py`
+- `verification/README.md`
+- `verification/check.py`
+- `visualization/README.md`
+- `visualization/explorer.html`
+- `visualization/explorer.zip`
+- `visualization/trials.gif`
+- `visualization/version-doi.svg`

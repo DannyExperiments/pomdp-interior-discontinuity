@@ -1,0 +1,13 @@
+{
+  "engine": "Tectonic 0.17.0",
+  "SOURCE_DATE_EPOCH": 1795824000,
+  "format": "A4, AMS article, 11 point, one-inch margins, no author byline",
+  "bundle_sha256_identifier": "6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c",
+  "pages": 3,
+  "independent_builds_with_identical_bytes": 2,
+  "sha256": {
+    "manuscript.tex": "08f369a4df32ba3881e63da8528fc25f5c685ed0e00d02dc7ff950c5599d4f5a",
+    "references.bib": "cdb8f2f3305fa12db53773c89bc25981e2d7e6365e1966371154585b741d7912",
+    "manuscript.pdf": "1b38212ea938bd03fa0dd67e52059106fe608f02633018033fe029fa2231d076"
+  }
+}
