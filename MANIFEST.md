@@ -3,6 +3,7 @@
 The following tracked files are covered by the SHA-256 ledger.
 
 - `.gitattributes`
+- `.github/workflows/lean.yml`
 - `.github/workflows/pdf.yml`
 - `.github/workflows/replay.yml`
 - `.github/workflows/verify.yml`
@@ -23,7 +24,10 @@ The following tracked files are covered by the SHA-256 ledger.
 - `STATUS.md`
 - `audits/LITERATURE.md`
 - `audits/MATHEMATICAL_AUDIT.md`
+- `formalization/BeliefFilter.lean`
 - `formalization/README.md`
+- `formalization/expected-axioms.txt`
+- `formalization/lean-toolchain`
 - `paper/BUILD.md`
 - `paper/BUILD_RECEIPT.json`
 - `paper/SOURCE_TO_MANUSCRIPT_COMPARISON.md`

@@ -1,0 +1,3 @@
+'BeliefFilter.initial_terminal_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeliefFilter.first_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BeliefFilter.success_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
